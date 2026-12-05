@@ -20,3 +20,8 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Local browser test output.
+/.pytest_cache/
+/tests/**/__pycache__/
+/tests/.artifacts/
