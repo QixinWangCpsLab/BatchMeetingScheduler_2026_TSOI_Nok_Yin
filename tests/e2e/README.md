@@ -11,14 +11,19 @@ python -m pip install -r tests/e2e/requirements.txt
 python -m playwright install chromium
 ```
 
-Run the homepage smoke test and save a JUnit report:
+Run the browser tests and save a JUnit report:
 
 ```bash
 python -m pytest tests/e2e -q --junitxml=tests/.artifacts/junit.xml
 ```
 
-The test starts its own Docker Compose project with a fresh database and a local
-port chosen by Docker. It checks for HTTP 200, the homepage heading, and the
-teacher and student buttons. pytest removes the test containers, network, and
-database volume when the run ends. The JUnit report is saved in
-`tests/.artifacts/`, which Git ignores.
+The test run starts its own Docker Compose project with a fresh database and a
+local port chosen by Docker. The homepage test checks for HTTP 200 and the
+teacher and student buttons. The Excel test uploads the sample workbook through
+Create Meeting and checks for two students and three 20-minute slots in MySQL.
+The preference test uses separate browser sessions for TEST1001 and TEST1002.
+Both students drag 10:00-10:20 above 10:20-10:40. The test checks the saved
+rankings, confirms TEST1001 submitted first, and checks the teacher sees 2/2.
+
+pytest removes the test containers, network, and database volume when the run
+ends. Git ignores the JUnit report in `tests/.artifacts/`.
