@@ -27,3 +27,15 @@ rankings, confirms TEST1001 submitted first, and checks the teacher sees 2/2.
 
 pytest removes the test containers, network, and database volume when the run
 ends. Git ignores the JUnit report in `tests/.artifacts/`.
+
+## Deadline, allocation and Excel tests
+
+- Deadline tests move one test meeting's deadline into the past. They check
+  both a late login and a form opened before the deadline but submitted late.
+  Neither should save preferences. The teacher should still see 0/2.
+- The allocation test opens the teacher results after the deadline. It expects
+  TEST1001 to get 10:00-10:20 and TEST1002 to get 10:20-10:40. It checks
+  the teacher's table and each student's own result.
+- The Excel tests expect an extra name column to be ignored. They assume
+  duplicate IDs, blank IDs and a missing header should cause the entire
+  import to be rejected without leaving student records behind.

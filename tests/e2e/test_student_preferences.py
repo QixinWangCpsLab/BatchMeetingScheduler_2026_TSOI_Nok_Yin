@@ -1,43 +1,8 @@
-from time import sleep
-
-from playwright.sync_api import Page, expect
+from playwright.sync_api import expect
 
 
-def submit_preferences(student: Page, meeting_id, student_id, password, first, second):
-    student.goto("studentinput.html")
-    student.locator("#code").fill(meeting_id)
-    student.locator("#studentid").fill(student_id)
-    student.locator("#stupassword").fill(password)
-    student.get_by_role("button", name="Submit").click()
-
-    # Pick the slots in reverse so the ranking page must save a change.
-    student.locator("#date1").select_option(index=1)
-    student.locator("#choose1").select_option(label=second)
-    student.locator("#choose2").select_option(label=first)
-    student.get_by_role("button", name="Next").click()
-
-    rows = student.locator("#sortable tbody tr")
-    expect(rows).to_have_text([second, first])
-    rows.last.drag_to(rows.first, target_position={"x": 10, "y": 2})
-    expect(rows).to_have_text([first, second])
-    student.get_by_role("button", name="Submit").click()
-    student.wait_for_url("**/successchoose.html")
-
-
-def test_student_preferences(page, new_context, imported_meeting, select_rows):
-    meeting_id, date = imported_meeting
-    first = f"{date}_10:00-10:20"
-    second = f"{date}_10:20-10:40"
-
-    for student_id in ["TEST1001", "TEST1002"]:
-        # PHP records whole seconds when the form opens. Avoid a tie.
-        if student_id == "TEST1002":
-            sleep(1)
-        password, = select_rows(
-            f"SELECT password FROM studentexammatch WHERE examid = '{meeting_id}' AND studentid = '{student_id}'"
-        )
-        student = new_context().new_page()
-        submit_preferences(student, meeting_id, student_id, password, first, second)
+def test_student_preferences(page, submitted_meeting, select_rows):
+    meeting_id, first, second = submitted_meeting
 
     choices = select_rows(f"""
         SELECT p.studentid, p.priority, s.timeslot, p.timestamp
