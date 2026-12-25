@@ -19,7 +19,7 @@ python -m pytest tests/e2e -q --junitxml=tests/.artifacts/junit.xml
 
 The test run starts its own Docker Compose project with a fresh database and a
 local port chosen by Docker. The homepage test checks for HTTP 200 and the
-teacher and student buttons. The Excel test uploads the sample workbook through
+teacher and student buttons. The import test uploads each sample file (.xlsx, .xls and .csv) through
 Create Meeting and checks for two students and three 20-minute slots in MySQL.
 The preference test uses separate browser sessions for TEST1001 and TEST1002.
 Both students drag 10:00-10:20 above 10:20-10:40. The test checks the saved

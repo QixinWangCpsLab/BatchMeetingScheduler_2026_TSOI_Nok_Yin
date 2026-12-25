@@ -1,4 +1,12 @@
-def test_import_students_from_xlsx(imported_meeting, select_rows):
+import pytest
+
+
+@pytest.mark.parametrize("imported_meeting", [
+    "student-import-test.xlsx",
+    "student-import-test.xls",
+    "student-import-test.csv",
+], indirect=True)
+def test_import_students(imported_meeting, select_rows):
     meeting_id, meeting_date = imported_meeting
 
     assert select_rows(
