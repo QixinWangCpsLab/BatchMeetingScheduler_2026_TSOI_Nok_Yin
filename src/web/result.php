@@ -117,7 +117,14 @@ if ($result->num_rows<1){
             $studentidcopy=[];
             // $timeslotsarray=[];
 
-            $stmt = $conn->prepare("SELECT * FROM `preference` WHERE `examid` = ? GROUP BY `studentid` ORDER BY `timestamp` ASC;");
+            // The database stores Unix timestamps as text.
+            $stmt = $conn->prepare("
+                SELECT studentid, MIN(CAST(`timestamp` AS UNSIGNED)) AS submission_time
+                FROM preference
+                WHERE examid = ?
+                GROUP BY studentid
+                ORDER BY submission_time, studentid
+            ");
 
             $stmt->bind_param("s" , $_GET['examid'] );
 
