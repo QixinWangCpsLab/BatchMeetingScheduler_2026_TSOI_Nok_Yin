@@ -1,0 +1,6 @@
+services:
+  k6:
+    image: grafana/k6:1.0.0
+    profiles: [load]
+    volumes:
+      - ./tests/load:/scripts:ro
